@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal:#1a6b6b;--teal-dark:#124f4f;--teal-light:#2a8a8a;
+  --teal-pale:#e8f4f4;--teal-mid:#b2d8d8;--cream:#faf9f6;
+  --gold:#c9a84c;--gold-light:#e8c97a;--charcoal:#1c1c1c;
+  --gray:#6b7280;--gray-light:#f3f4f6;--white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--charcoal);font-size:14px}
+a{text-decoration:none;color:inherit}
+
+/* TOPBAR */
+.topbar{background:var(--teal-dark);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:38px;font-size:.72rem}
+.topbar a{color:var(--gold);font-weight:600}
+
+/* HEADER */
+.header{background:white;border-bottom:1px solid var(--teal-mid);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.header-inner{max-width:1100px;margin:0 auto;padding:0 20px;height:60px;display:flex;align-items:center;gap:16px}
+.brand{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:var(--teal-dark);white-space:nowrap}
+.nav{flex:1;display:flex;gap:2px}
+.nav a{padding:0 11px;line-height:60px;font-size:.8rem;font-weight:500;color:var(--charcoal);white-space:nowrap;transition:color .2s}
+.nav a:hover{color:var(--teal)}
+.nav a.gold{color:var(--gold);font-weight:700}
+.search-inline{display:flex;align-items:center}
+.search-inline form{display:flex;align-items:center;height:34px;background:var(--teal-pale);border:1.5px solid var(--teal-mid);border-radius:50px;overflow:hidden}
+.search-inline input{height:34px;padding:0 12px;border:none;background:transparent;font-size:.78rem;color:var(--charcoal);outline:none;width:130px;font-family:'DM Sans',sans-serif}
+.search-inline button{height:34px;width:32px;background:none;border:none;cursor:pointer;color:var(--teal);display:flex;align-items:center;justify-content:center}
+.cart-btn{display:flex;align-items:center;gap:5px;padding:7px 13px;background:var(--teal-pale);border-radius:50px;font-size:.78rem;font-weight:600;color:var(--teal-dark);white-space:nowrap}
+.cart-count{background:var(--gold);color:var(--charcoal);border-radius:50%;width:18px;height:18px;font-size:.6rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+
+/* BREADCRUMB */
+.breadcrumb{max-width:1100px;margin:0 auto;padding:12px 20px;font-size:.78rem;color:var(--gray)}
+.breadcrumb a{color:var(--teal)}
+
+/* PRODUCT LAYOUT */
+.product-wrap{max-width:1100px;margin:0 auto;padding:0 20px 60px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+
+/* COLONNA SINISTRA */
+.col-left{}
+
+/* CONFIGURATORE */
+.configurator{background:white;border-radius:16px;padding:22px;box-shadow:0 4px 20px rgba(26,107,107,.1);border-top:3px solid var(--gold)}
+.config-h1{font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--teal-dark);margin-bottom:4px}
+.config-sub{font-size:.78rem;color:var(--gray);margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid var(--teal-pale)}
+.config-step{margin-bottom:16px}
+.config-label{font-weight:700;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.step-num{width:19px;height:19px;background:var(--teal);color:white;border-radius:50%;font-size:.62rem;display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+.guide-link{margin-left:auto;background:none;border:none;color:var(--teal);font-size:.72rem;font-weight:600;cursor:pointer;text-decoration:underline;font-family:'DM Sans',sans-serif;padding:0}
+.color-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.cdot{width:28px;height:28px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:all .15s;display:inline-block}
+.cdot.active{border-color:#333;transform:scale(1.2);box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.size-btns{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.sbtn{min-width:40px;height:34px;padding:0 10px;border:2px solid var(--teal-mid);border-radius:8px;background:white;color:var(--teal-dark);font-weight:600;font-size:.78rem;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;white-space:nowrap}
+.sbtn.active{background:var(--teal);color:white;border-color:var(--teal)}
+.pos-btns{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.pbtn{padding:7px 11px;border:1.5px solid var(--teal-mid);border-radius:8px;background:white;color:var(--teal-dark);font-size:.76rem;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
+.pbtn.active{background:var(--teal);color:white;border-color:var(--teal)}
+.upload-drop{border:2px dashed var(--teal-mid);border-radius:10px;padding:14px;text-align:center;background:var(--teal-pale);cursor:pointer;margin-top:6px}
+.notes-area{width:100%;padding:9px 12px;border:1.5px solid var(--teal-mid);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.83rem;resize:vertical;outline:none;margin-top:6px}
+
+/* COLONNA DESTRA */
+.col-right{}
+.preview-box{background:linear-gradient(135deg,#e8f4f4,#cde8e8);border-radius:16px;padding:20px;margin-bottom:20px}
+.preview-label{font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);text-align:center;margin-bottom:12px}
+.preview-color-name{text-align:center;font-size:.83rem;font-weight:700;color:var(--teal-dark);margin-top:10px}
+.preview-note{text-align:center;font-size:.68rem;color:var(--gray);margin-top:3px}
+
+/* INFO PRODOTTO */
+.product-title{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--charcoal);margin-bottom:6px}
+.product-price{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--teal);margin-bottom:10px}
+.product-desc{font-size:.85rem;color:var(--gray);line-height:1.7;margin-bottom:16px}
+.product-stock{font-size:.78rem;color:#22c55e;font-weight:600;margin-bottom:16px}
+
+/* RIEPILOGO */
+.riepilogo{background:var(--teal-pale);border-radius:10px;padding:13px;border:1px solid var(--teal-mid);margin-bottom:14px}
+.riepilogo-title{font-weight:700;font-size:.8rem;color:var(--teal-dark);margin-bottom:8px}
+.riepilogo-row{display:flex;justify-content:space-between;font-size:.8rem;padding:4px 0;border-bottom:1px solid var(--teal-mid)}
+.riepilogo-row:last-child{border-bottom:none}
+.riepilogo-row span:last-child{font-weight:600}
+
+/* BOTTONI */
+.qty-wrap{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.qty-btn{width:32px;height:32px;border:1.5px solid var(--teal-mid);border-radius:8px;background:white;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--teal-dark)}
+.qty-val{font-size:1rem;font-weight:600;min-width:24px;text-align:center}
+.btn-cart{display:block;width:100%;padding:13px;background:var(--teal);color:white;border:none;border-radius:10px;font-weight:700;font-size:.95rem;cursor:pointer;font-family:'DM Sans',sans-serif;text-align:center;margin-bottom:8px;transition:all .2s}
+.btn-cart:hover{background:var(--teal-dark);transform:translateY(-1px)}
+.badges{background:var(--teal-pale);border-radius:10px;padding:13px 16px;border:1px solid var(--teal-mid);font-size:.8rem;line-height:2}
+
+/* POPUP GUIDA TAGLIE */
+.popup-overlay{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:16px}
+.popup-overlay.open{display:flex}
+.popup-box{background:white;border-radius:20px;max-width:680px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.popup-header{background:linear-gradient(135deg,var(--teal-dark),var(--teal));padding:22px 26px;border-radius:20px 20px 0 0;display:flex;align-items:center;justify-content:space-between}
+.popup-header h3{color:white;font-family:'Cormorant Garamond',serif;font-size:1.4rem;margin:0}
+.popup-header .gold-label{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
+.popup-close{background:rgba(255,255,255,.2);border:none;color:white;width:34px;height:34px;border-radius:50%;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.popup-body{padding:24px}
+.popup-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:22px}
+.section-label-sm{font-weight:700;font-size:.75rem;color:var(--teal-dark);margin-bottom:12px;text-transform:uppercase;letter-spacing:.06em}
+.misure-box{background:var(--teal-pale);border-radius:12px;padding:18px;text-align:center}
+.legenda{margin-top:12px;text-align:left;font-size:.75rem}
+.legenda-row{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.legenda-line{width:18px;height:3px;border-radius:2px;display:inline-block;flex-shrink:0}
+table.taglie{width:100%;border-collapse:collapse;font-size:.8rem}
+table.taglie thead th{background:var(--teal-dark);color:white;padding:8px 9px;text-align:center}
+table.taglie thead th:first-child{border-radius:8px 0 0 0}
+table.taglie thead th:last-child{border-radius:0 8px 0 0}
+table.taglie tbody td{padding:7px 9px;text-align:center;border-bottom:1px solid var(--teal-pale)}
+table.taglie tbody tr:hover{background:var(--teal-mid);cursor:pointer}
+table.taglie tbody .taglia-cell{font-weight:700;color:var(--teal-dark)}
+.calc-box{background:var(--teal-pale);border-radius:12px;padding:18px;margin-bottom:16px}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.calc-label{font-size:.72rem;font-weight:600;color:var(--teal-dark);display:block;margin-bottom:4px}
+.calc-input{width:100%;padding:8px 11px;border:1.5px solid var(--teal-mid);border-radius:8px;font-size:.85rem;outline:none;font-family:'DM Sans',sans-serif}
+.calc-btn{padding:9px 22px;background:var(--teal);color:white;border:none;border-radius:50px;font-weight:600;font-size:.82rem;cursor:pointer;font-family:'DM Sans',sans-serif}
+.calc-result{display:none;margin-top:12px;padding:13px;background:white;border-radius:10px;border:2px solid var(--teal)}
+.calc-result-title{font-size:.72rem;color:var(--gray);margin-bottom:3px}
+.calc-result-taglia{font-size:2rem;font-weight:700;color:var(--teal-dark);font-family:'Cormorant Garamond',serif}
+.calc-result-note{font-size:.75rem;color:var(--gray);margin-top:3px}
+.apply-btn{margin-top:8px;padding:7px 18px;background:var(--gold);color:var(--charcoal);border:none;border-radius:50px;font-weight:700;font-size:.78rem;cursor:pointer;font-family:'DM Sans',sans-serif}
+.tip-box{background:#f8f4e8;border-radius:10px;padding:14px;border-left:4px solid var(--gold);font-size:.78rem;line-height:1.6}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <span>📍 Via Roma 7, San Giovanni Suergiu &nbsp;|&nbsp; <a href="#">📞 0781 68041</a></span>
+  <div style="display:flex;gap:16px;font-size:.7rem">
+    <span>🕐 Lun–Sab 08–13 / 17–20</span>
+    <a href="#" style="color:rgba(255,255,255,.7)">🧭 Indicazioni</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="brand">Maori Shop</div>
+    <nav class="nav">
+      <a href="#">Stampe</a>
+      <a href="#">Scuola e liste</a>
+      <a href="#" class="gold">👕 Magliette</a>
+      <a href="#">Servizi</a>
+      <a href="#">Contatti</a>
+    </nav>
+    <div class="search-inline">
+      <form>
+        <input type="search" placeholder="Cerca prodotti...">
+        <button type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </form>
+    </div>
+    <a href="#" class="cart-btn">🛒 <span>Carrello</span> <span class="cart-count">0</span></a>
+  </div>
+</header>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb"><a href="#">Home</a> / <a href="#">Shop</a> / <a href="#">Magliette</a> / Maglietta Personalizzata</div>
+
+<!-- PRODOTTO -->
+<div class="product-wrap">
+
+  <!-- COLONNA SINISTRA: configuratore -->
+  <div class="col-left">
+    <div class="configurator">
+      <h1 class="config-h1">Configura qui la tua maglietta</h1>
+      <div class="config-sub">Scegli colore, taglia e carica il tuo logo</div>
+
+      <!-- Step 1: Colore -->
+      <div class="config-step">
+        <div class="config-label">
+          <span class="step-num">1</span> COLORE — <span id="color-label">Bianco</span>
+        </div>
+        <div class="color-btns" id="color-btns"></div>
+      </div>
+
+      <!-- Step 2: Taglia -->
+      <div class="config-step">
+        <div class="config-label">
+          <span class="step-num">2</span> TAGLIA — <span id="size-label">M</span>
+          <button class="guide-link" onclick="document.getElementById('size-guide').classList.add('open')">📏 Guida alle taglie</button>
+        </div>
+        <div class="size-btns" id="size-btns"></div>
+      </div>
+
+      <!-- Step 3: Posizione -->
+      <div class="config-step">
+        <div class="config-label"><span class="step-num">3</span> POSIZIONE STAMPA</div>
+        <div class="pos-btns" id="pos-btns"></div>
+      </div>
+
+      <!-- Step 4: Upload -->
+      <div class="config-step">
+        <div class="config-label"><span class="step-num">4</span> CARICA LOGO / DESIGN</div>
+        <div class="upload-drop">
+          <div style="font-size:1.4rem;margin-bottom:4px">📁</div>
+          <div style="font-weight:600;font-size:.82rem;color:var(--teal-dark)">Clicca o trascina il file qui</div>
+          <div style="font-size:.7rem;color:var(--gray)">JPG, PNG, PDF, SVG, AI — Max 10MB</div>
+        </div>
+      </div>
+
+      <!-- Step 5: Note -->
+      <div class="config-step">
+        <div class="config-label"><span class="step-num">5</span> NOTE AGGIUNTIVE</div>
+        <textarea class="notes-area" rows="2" placeholder="Es: testo 'Squadra 2025', colori specifici, numero..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- COLONNA DESTRA: anteprima + info prodotto -->
+  <div class="col-right">
+
+    <!-- Anteprima SVG -->
+    <div class="preview-box">
+      <div class="preview-label">ANTEPRIMA IN TEMPO REALE</div>
+      <svg viewBox="0 0 300 340" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:280px;display:block;margin:0 auto;filter:drop-shadow(0 12px 32px rgba(0,0,0,.18))">
+        <defs><clipPath id="lc"><rect id="lcr" x="112" y="108" width="96" height="96" rx="6"/></clipPath></defs>
+        <ellipse cx="150" cy="328" rx="88" ry="10" fill="rgba(0,0,0,.07)"/>
+        <path id="tbody" d="M78,62 L26,96 L48,138 L85,116 L85,300 L215,300 L215,116 L252,138 L274,96 L222,62 L200,40 Q150,60 100,40 Z" fill="#ffffff" stroke="#ccc" stroke-width="1.5"/>
+        <path id="tcollar" d="M100,40 Q150,74 200,40 Q184,79 150,82 Q116,79 100,40 Z" fill="#ececec" stroke="#ccc" stroke-width="1"/>
+        <line class="tseam" x1="100" y1="43" x2="85" y2="116" stroke="#ccc" stroke-width=".8" stroke-dasharray="5,3"/>
+        <line class="tseam" x1="200" y1="43" x2="215" y2="116" stroke="#ccc" stroke-width=".8" stroke-dasharray="5,3"/>
+        <line class="tseam" x1="150" y1="82" x2="150" y2="298" stroke="#ccc" stroke-width=".8" stroke-dasharray="5,3"/>
+        <rect id="pos-rect" x="112" y="108" width="96" height="96" rx="6" fill="rgba(201,168,76,.12)" stroke="#c9a84c" stroke-width="1.5" stroke-dasharray="6,3"/>
+        <text id="pos-lbl" x="160" y="122" text-anchor="middle" font-size="9" fill="#a07820" font-family="sans-serif" font-weight="600">Fronte</text>
+        <text id="logo-ph1" x="160" y="151" text-anchor="middle" font-size="11" fill="#ccc" font-family="sans-serif" font-weight="600">IL TUO</text>
+        <text id="logo-ph2" x="160" y="167" text-anchor="middle" font-size="11" fill="#ccc" font-family="sans-serif" font-weight="600">LOGO</text>
+        <rect x="135" y="276" width="30" height="16" rx="3" fill="rgba(0,0,0,.1)"/>
+        <text id="size-svg" x="150" y="287" text-anchor="middle" font-size="9" fill="#888" font-family="sans-serif" font-weight="700">M</text>
+      </svg>
+      <div class="preview-color-name" id="preview-cn">Bianco</div>
+      <div class="preview-note">Anteprima illustrativa · ti invieremo la bozza reale</div>
+    </div>
+
+    <!-- Info prodotto -->
+    <h2 class="product-title">Maglietta Personalizzata</h2>
+    <div class="product-price">18,00 €</div>
+    <div class="product-desc">T-shirt in cotone 100% con il tuo logo o design stampato. Disponibile in vari colori e taglie. <strong>Anche solo 1 pezzo!</strong> Anteprima gratuita prima di procedere.</div>
+    <div class="product-stock">● 100 disponibili</div>
+
+    <!-- Riepilogo -->
+    <div class="riepilogo">
+      <div class="riepilogo-title">📋 Riepilogo ordine</div>
+      <div class="riepilogo-row"><span>Colore</span><span id="sum-colore">Bianco</span></div>
+      <div class="riepilogo-row"><span>Taglia</span><span id="sum-taglia">M</span></div>
+      <div class="riepilogo-row"><span>Posizione stampa</span><span id="sum-pos">Fronte</span></div>
+      <div class="riepilogo-row"><span>File logo</span><span id="sum-logo" style="color:var(--gray)">Da allegare</span></div>
+    </div>
+
+    <!-- Quantità -->
+    <div class="qty-wrap">
+      <button class="qty-btn" onclick="var v=document.getElementById('qty');v.textContent=Math.max(1,parseInt(v.textContent)-1)">−</button>
+      <span class="qty-val" id="qty">1</span>
+      <button class="qty-btn" onclick="var v=document.getElementById('qty');v.textContent=parseInt(v.textContent)+1">+</button>
+      <span style="font-size:.78rem;color:var(--gray)">pz</span>
+    </div>
+
+    <button class="btn-cart">🛒 Aggiungi al carrello</button>
+
+    <!-- Badge info -->
+    <div class="badges">
+      <div>✅ <strong>Anteprima gratuita</strong> prima della stampa</div>
+      <div>⏱ Pronta in <strong>3–7 giorni lavorativi</strong></div>
+      <div>📦 <strong>Ritiro gratuito</strong> in Via Roma 7</div>
+      <div>🚚 Spedizione disponibile in tutta Italia</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════ POPUP GUIDA TAGLIE ═══════════════════════ -->
+<div class="popup-overlay" id="size-guide" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="popup-box">
+
+    <div class="popup-header">
+      <div>
+        <div class="gold-label">👕 MAGLIETTE</div>
+        <h3>Guida alle Taglie</h3>
+      </div>
+      <button class="popup-close" onclick="document.getElementById('size-guide').classList.remove('open')">✕</button>
+    </div>
+
+    <div class="popup-body">
+      <div class="popup-grid">
+
+        <!-- Figura corpo -->
+        <div>
+          <div class="section-label-sm">📐 Come misurarsi</div>
+          <div class="misure-box">
+            <svg viewBox="0 0 200 310" style="width:100%;max-width:140px;margin:0 auto;display:block">
+              <ellipse cx="100" cy="26" rx="20" ry="24" fill="#e8b88a"/>
+              <rect x="92" y="48" width="16" height="13" fill="#e8b88a"/>
+              <!-- Corpo -->
+              <path d="M58,61 Q100,54 142,61 L145,172 Q100,180 55,172 Z" fill="#1a6b6b"/>
+              <!-- Braccia -->
+              <path d="M58,61 L36,128 L44,131 L62,74" fill="#1a6b6b"/>
+              <path d="M142,61 L164,128 L156,131 L138,74" fill="#1a6b6b"/>
+              <!-- Gambe -->
+              <path d="M72,172 L66,278 L78,278 L100,210 L122,278 L134,278 L128,172 Z" fill="#2d3a8c"/>
+              <!-- A Torace -->
+              <line x1="36" y1="84" x2="164" y2="84" stroke="#c9a84c" stroke-width="2" stroke-dasharray="4,3"/>
+              <circle cx="36" cy="84" r="4" fill="#c9a84c"/>
+              <circle cx="164" cy="84" r="4" fill="#c9a84c"/>
+              <text x="168" y="88" font-size="8" fill="#8a6d1a" font-family="sans-serif" font-weight="700">A</text>
+              <!-- B Vita -->
+              <line x1="55" y1="120" x2="145" y2="120" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>
+              <circle cx="55" cy="120" r="4" fill="#dc2626"/>
+              <circle cx="145" cy="120" r="4" fill="#dc2626"/>
+              <text x="149" y="124" font-size="8" fill="#dc2626" font-family="sans-serif" font-weight="700">B</text>
+              <!-- C Fianchi -->
+              <line x1="57" y1="154" x2="143" y2="154" stroke="#2563eb" stroke-width="2" stroke-dasharray="4,3"/>
+              <circle cx="57" cy="154" r="4" fill="#2563eb"/>
+              <circle cx="143" cy="154" r="4" fill="#2563eb"/>
+              <text x="147" y="158" font-size="8" fill="#2563eb" font-family="sans-serif" font-weight="700">C</text>
+            </svg>
+            <div class="legenda">
+              <div class="legenda-row"><span class="legenda-line" style="background:#c9a84c"></span><span><strong>A — Torace:</strong> sotto le ascelle</span></div>
+              <div class="legenda-row"><span class="legenda-line" style="background:#dc2626"></span><span><strong>B — Vita:</strong> punto più stretto</span></div>
+              <div class="legenda-row"><span class="legenda-line" style="background:#2563eb"></span><span><strong>C — Fianchi:</strong> punto più largo</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabella -->
+        <div>
+          <div class="section-label-sm">📊 Tabella misure (cm)</div>
+          <table class="taglie">
+            <thead>
+              <tr>
+                <th>Taglia</th>
+                <th style="color:var(--gold)">A<br><small style="font-weight:400">Torace</small></th>
+                <th>B<br><small style="font-weight:400">Vita</small></th>
+                <th>C<br><small style="font-weight:400">Fianchi</small></th>
+              </tr>
+            </thead>
+            <tbody id="taglie-tbody">
+              <tr onclick="selectTaglia('XS')"><td class="taglia-cell">XS</td><td>80–84</td><td>62–66</td><td>88–92</td></tr>
+              <tr onclick="selectTaglia('S')" style="background:var(--teal-pale)"><td class="taglia-cell">S</td><td>84–88</td><td>66–70</td><td>92–96</td></tr>
+              <tr onclick="selectTaglia('M')"><td class="taglia-cell">M</td><td>88–92</td><td>70–74</td><td>96–100</td></tr>
+              <tr onclick="selectTaglia('L')" style="background:var(--teal-pale)"><td class="taglia-cell">L</td><td>92–96</td><td>74–78</td><td>100–104</td></tr>
+              <tr onclick="selectTaglia('XL')"><td class="taglia-cell">XL</td><td>96–100</td><td>78–82</td><td>104–108</td></tr>
+              <tr onclick="selectTaglia('XXL')" style="background:var(--teal-pale)"><td class="taglia-cell">XXL</td><td>100–104</td><td>82–86</td><td>108–112</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:.7rem;color:var(--gray);margin-top:7px">* In caso di dubbio scegli la taglia più grande.</p>
+        </div>
+      </div>
+
+      <!-- Calcolatore -->
+      <div class="calc-box">
+        <div class="section-label-sm">🧮 Trova la tua taglia</div>
+        <div class="calc-grid">
+          <div><label class="calc-label">Torace (cm)</label><input type="number" id="calc-torace" class="calc-input" placeholder="es. 90" min="70" max="130"></div>
+          <div><label class="calc-label">Vita (cm)</label><input type="number" id="calc-vita" class="calc-input" placeholder="es. 72" min="55" max="120"></div>
+        </div>
+        <button class="calc-btn" onclick="calcTaglia()">Calcola la mia taglia →</button>
+        <div class="calc-result" id="calc-result">
+          <div class="calc-result-title">La taglia consigliata per te è</div>
+          <div class="calc-result-taglia" id="calc-taglia-out"></div>
+          <div class="calc-result-note" id="calc-note-out"></div>
+          <button class="apply-btn" id="apply-btn" onclick="applyTaglia()">✓ Usa questa taglia</button>
+        </div>
+      </div>
+
+      <!-- Tip -->
+      <div class="tip-box">
+        <strong style="color:#8a6d1a">💡 Consiglio:</strong> Misura il torace passando il metro orizzontalmente sotto le ascelle, tenendolo parallelo al pavimento. Non stringere il metro — deve essere aderente ma non comprimere.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const COLORS=[
+  {id:'bianco',hex:'#ffffff',name:'Bianco',light:true},
+  {id:'nero',hex:'#1a1a1a',name:'Nero',light:false},
+  {id:'teal',hex:'#1a6b6b',name:'Verde petrolio',light:false},
+  {id:'blu',hex:'#2563eb',name:'Blu',light:false},
+  {id:'rosso',hex:'#dc2626',name:'Rosso',light:false},
+  {id:'grigio',hex:'#9ca3af',name:'Grigio',light:true},
+  {id:'navy',hex:'#1e3a5f',name:'Navy',light:false},
+  {id:'giallo',hex:'#fbbf24',name:'Giallo',light:true}
+];
+const SIZES=['XS','S','M','L','XL','XXL'];
+const POS=[
+  {id:'fronte',label:'Fronte',icon:'👕'},
+  {id:'retro',label:'Retro',icon:'🔄'},
+  {id:'fr-ret',label:'Fr + Retro',icon:'✌️'},
+  {id:'manica',label:'Manica SX',icon:'💪'}
+];
+const POS_DATA={
+  fronte:{x:112,y:108,w:96,h:96},
+  retro:{x:112,y:108,w:96,h:96},
+  'fr-ret':{x:112,y:108,w:96,h:96},
+  manica:{x:34,y:85,w:52,h:42}
+};
+let state={colorHex:'#ffffff',colorName:'Bianco',light:true,size:'M',pos:'fronte',posLabel:'Fronte'};
+let calcResult=null;
+
+function g(id){return document.getElementById(id)}
+
+function renderColors(){
+  g('color-btns').innerHTML=COLORS.map(c=>
+    `<span class="cdot${state.colorName===c.name?' active':''}" data-id="${c.id}" data-hex="${c.hex}" data-name="${c.name}" data-light="${c.light}"
+     style="background:${c.hex};${c.id==='bianco'?'border-color:#ddd;':''}" title="${c.name}"></span>`
+  ).join('');
+}
+function renderSizes(){
+  g('size-btns').innerHTML=SIZES.map(s=>
+    `<button class="sbtn${state.size===s?' active':''}" onclick="selSize('${s}')">${s}</button>`
+  ).join('');
+}
+function renderPos(){
+  g('pos-btns').innerHTML=POS.map(p=>
+    `<button class="pbtn${state.pos===p.id?' active':''}" onclick="selPos('${p.id}','${p.label}')">${p.icon} ${p.label}</button>`
+  ).join('');
+}
+
+function updateSVG(){
+  const b=g('tbody'),c=g('tcollar'),seams=document.querySelectorAll('.tseam');
+  const stroke=state.light?'#ccc':'rgba(255,255,255,.15)';
+  if(b){b.setAttribute('fill',state.colorHex);b.setAttribute('stroke',stroke);}
+  if(c){c.setAttribute('fill',state.light?'#ececec':'rgba(0,0,0,.25)');c.setAttribute('stroke',stroke);}
+  seams.forEach(s=>s.setAttribute('stroke',stroke));
+  const sl=g('size-svg');if(sl){sl.textContent=state.size;sl.setAttribute('fill',state.light?'#888':'rgba(255,255,255,.5)');}
+  const ph1=g('logo-ph1'),ph2=g('logo-ph2');
+  const tc=state.light?'#ccc':'rgba(255,255,255,.35)';
+  if(ph1)ph1.setAttribute('fill',tc);if(ph2)ph2.setAttribute('fill',tc);
+  // Posizione
+  const p=POS_DATA[state.pos]||POS_DATA.fronte;
+  const pr=g('pos-rect'),pl=g('pos-lbl');
+  if(pr){pr.setAttribute('x',p.x);pr.setAttribute('y',p.y);pr.setAttribute('width',p.w);pr.setAttribute('height',p.h);}
+  if(pl){pl.setAttribute('x',p.x+p.w/2);pl.setAttribute('y',p.y+14);pl.textContent=state.posLabel;}
+  if(ph1){ph1.setAttribute('x',p.x+p.w/2);ph1.setAttribute('y',p.y+p.h/2-8);}
+  if(ph2){ph2.setAttribute('x',p.x+p.w/2);ph2.setAttribute('y',p.y+p.h/2+8);}
+  // UI
+  g('color-label').textContent=state.colorName;
+  g('preview-cn').textContent=state.colorName;
+  g('sum-colore').textContent=state.colorName;
+  g('sum-taglia').textContent=state.size;
+  g('sum-pos').textContent=state.posLabel;
+}
+
+document.addEventListener('click',function(e){
+  const dot=e.target.closest('.cdot');
+  if(dot){
+    state.colorHex=dot.dataset.hex;state.colorName=dot.dataset.name;state.light=dot.dataset.light==='true';
+    document.querySelectorAll('.cdot').forEach(d=>{d.classList.remove('active');d.style.border='3px solid '+(d.dataset.id==='bianco'?'#ddd':'transparent');d.style.transform='scale(1)';});
+    dot.classList.add('active');dot.style.border='3px solid #333';dot.style.transform='scale(1.2)';
+    updateSVG();
+  }
+});
+
+function selSize(s){state.size=s;renderSizes();updateSVG();}
+function selPos(id,label){state.pos=id;state.posLabel=label;renderPos();updateSVG();}
+function selectTaglia(t){selSize(t);document.getElementById('size-guide').classList.remove('open');}
+
+function calcTaglia(){
+  const t=parseInt(g('calc-torace').value);const v=parseInt(g('calc-vita').value);
+  if(!t&&!v){alert('Inserisci almeno la misura del torace.');return;}
+  const m=t||v*1.3;
+  let taglia,note;
+  if(m<=84){taglia='XS';note='Ottima per fisici snelli e minuti.';}
+  else if(m<=88){taglia='S';note='La taglia più comune per fisici regolari.';}
+  else if(m<=92){taglia='M';note='Taglia media, vestibilità comoda.';}
+  else if(m<=96){taglia='L';note='Ampia vestibilità, ideale se preferisci il comfort.';}
+  else if(m<=100){taglia='XL';note='Perfetta per fisici più robusti.';}
+  else{taglia='XXL';note='Massima vestibilità e comfort.';}
+  calcResult=taglia;
+  g('calc-taglia-out').textContent=taglia;
+  g('calc-note-out').textContent=note;
+  g('calc-result').style.display='block';
+}
+function applyTaglia(){if(calcResult){selectTaglia(calcResult);}}
+
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('size-guide').classList.remove('open');});
+
+renderColors();renderSizes();renderPos();updateSVG();
+</script>
+</body>
+</html>
